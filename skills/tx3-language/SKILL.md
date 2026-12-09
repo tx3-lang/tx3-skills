@@ -10,9 +10,9 @@ Tx3 is a declarative DSL for **transaction templates** that compile to chain-spe
 
 ## Preflight
 
-This skill names the tools of the `tx3` MCP server (`tx3-mcp`) by their bare names, such as `tx3_check`. Each host adds its own prefix: Claude Code shows them as `mcp__tx3__tx3_check`; other hosts such as Codex list them under the `tx3` server. Call the tool of that name from the `tx3` server, whatever the prefix.
+This skill names the local `tx3` MCP server's tools as the server advertises them (`tx3_check`, `tx3_examples_list`, …). Each host adds its own namespace: the Claude Code plugin lists `tx3_check` as `mcp__plugin_tx3-skills_tx3__tx3_check` (`mcp__tx3__tx3_check` for a server added by hand as `tx3`), OpenCode as `tx3_tx3_check`, and Codex lists them under the `tx3` server. Call the tool with that advertised name, whatever the prefix.
 
-If no `tx3` server tools are available in this session, the `tx3-mcp` binary isn't on `PATH`. Run `which tx3-mcp` — if missing, instruct the user to install [`tx3up`](https://github.com/tx3-lang/tx3up), run `tx3up`, put `~/.tx3/default/bin` on `PATH` and start a new session. Without MCP you can still answer language questions from this skill, but you cannot validate code.
+If those tools are not available in this session, the `tx3-mcp` binary isn't on `PATH`. Run `which tx3-mcp` — if missing, instruct the user to install [`tx3up`](https://github.com/tx3-lang/tx3up), run `tx3up`, put `~/.tx3/default/bin` on `PATH` and start a new session. Without MCP you can still answer language questions from this skill, but you cannot validate code.
 
 ## File anatomy
 
@@ -167,7 +167,7 @@ More gotchas: `reference/gotchas.md`.
 
 ## Where to look
 
-- Worked examples: call `tx3_examples_list` to see the bundled examples, then `tx3_example_get` with a name (e.g. `lang_tour` for a complete syntax tour).
+- Worked examples: call `tx3_examples_list` to see all 10 bundled examples, then `tx3_example_get` with a name (e.g. `lang_tour` for a complete syntax tour).
 - Deeper reference per topic:
   - `reference/top-level.md` — env, party, policy, asset, type
   - `reference/tx-blocks.md` — every sub-block with full syntax
