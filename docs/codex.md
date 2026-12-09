@@ -77,8 +77,20 @@ the plugin may be disabled. Check `codex plugin list` and trust the project.
 
 ## Upgrade or remove
 
+The catalog is pinned to the release tag you added it at, so
+`codex plugin marketplace upgrade tx3` only refreshes that same release. To move
+to a newer release, add the catalog again at its tag (shown here as `vX.Y.Z`)
+and reinstall the plugin:
+
 ```sh
-codex plugin marketplace upgrade tx3
+codex plugin marketplace remove tx3
+codex plugin marketplace add tx3-lang/tx3-skills --ref vX.Y.Z
+codex plugin add tx3-skills@tx3
+```
+
+To remove the plugin and the catalog:
+
+```sh
 codex plugin remove tx3-skills@tx3
 codex plugin marketplace remove tx3
 ```
