@@ -54,6 +54,10 @@ In a fresh Claude Code session, inside a Tx3 project such as [`transfer`](https:
 3. Type `/tx3:` → the `/tx3:*` commands from this plugin are listed. Run `/tx3:check` → it resolves `[protocol].main` and reports "check passed".
 4. Introduce a syntax error in `main.tx3` through an edit → the save hook adds the `trix check` diagnostics to the next turn.
 
+## OpenCode
+
+The same Skills and `tx3-mcp` server ship for OpenCode as the npm package `opencode-tx3`. See [docs/opencode.md](docs/opencode.md).
+
 ## Compatibility
 
 `tx3-skills` 0.2.x targets the tx3up stable channel: **tx3-mcp 0.5.x**, **trix 0.28.x** and **tx3c 0.25.x**. It was checked with Claude Code 2.1.331. When the toolchain ships a new minor release, expect a matching `tx3-skills` release with updated skill content; re-run `tx3up` to refresh the binaries alongside.

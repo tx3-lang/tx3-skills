@@ -10,9 +10,9 @@ Tx3 is a declarative DSL for **transaction templates** that compile to chain-spe
 
 ## Preflight
 
-This skill names the tools of the local `tx3` MCP server (`tx3-mcp`) by their advertised names, such as `tx3_check`. The host decides the prefix it shows them under: installed from the `tx3-skills` Claude Code plugin they appear as `mcp__plugin_tx3-skills_tx3__tx3_check`, and a server added by hand as `tx3` appears as `mcp__tx3__tx3_check`. Call the tool with that advertised name, whatever the prefix.
+This skill names the local `tx3` MCP server's tools as the server advertises them (`tx3_check`, `tx3_examples_list`, …). Each host adds its own namespace: the Claude Code plugin lists `tx3_check` as `mcp__plugin_tx3-skills_tx3__tx3_check` (`mcp__tx3__tx3_check` for a server added by hand as `tx3`), OpenCode as `tx3_tx3_check`. Call the tool with that advertised name, whatever the prefix.
 
-If no `tx3_*` tools are available in this session, the `tx3-mcp` binary isn't on the host's `PATH`. Run `which tx3-mcp` — if missing, instruct the user to install [`tx3up`](https://github.com/tx3-lang/tx3up) and run `tx3up`. Without MCP you can still answer language questions from this skill, but you cannot validate code.
+If those tools are not available in this session, the `tx3-mcp` binary isn't on `PATH`. Run `which tx3-mcp` — if missing, instruct the user to install [`tx3up`](https://github.com/tx3-lang/tx3up) and run `tx3up`. Without MCP you can still answer language questions from this skill, but you cannot validate code.
 
 ## File anatomy
 
@@ -182,4 +182,4 @@ If the user is working in a directory with `trix.toml` (a Tx3 project managed by
 
 ## Validating your edits
 
-After writing or editing a `.tx3` file, call the `tx3_check` tool with `{ "path": "<absolute path>" }` to surface parse and analyze diagnostics. Each diagnostic carries `severity`, `message`, `code`, optional `help`, and `spans[]` with `start_line`/`start_col` — quote those when offering fixes.
+After writing or editing a `.tx3` file, call `tx3_check` with `{ "path": "<absolute path>" }` to surface parse and analyze diagnostics. Each diagnostic carries `severity`, `message`, `code`, optional `help`, and `spans[]` with `start_line`/`start_col` — quote those when offering fixes.
