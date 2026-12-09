@@ -52,7 +52,7 @@ elif command -v tx3-mcp >/dev/null 2>&1; then
     raw="$(printf '%s\n%s\n%s\n' "$init" "$inited" "$call" | tx3-mcp 2>/dev/null || true)"
     # Keep only the tx3_check result; a clean `{"ok":true,"diagnostics":[]}` means silence.
     if command -v jq >/dev/null 2>&1; then
-        diagnostics="$(printf '%s' "$raw" | jq -rs '.[] | select(.id==2) | .result.content[0].text // empty' 2>/dev/null || true)"
+        diagnostics="$(printf '%s' "$raw" | jq -rs '.[] | select(.id==2) | if .error then "tx3_check error: \(.error | tojson)" else (.result.content[0].text // empty) end' 2>/dev/null || true)"
         if printf '%s' "$diagnostics" | jq -e '.ok == true and ((.diagnostics // []) | length == 0)' >/dev/null 2>&1; then
             diagnostics=""
         fi
