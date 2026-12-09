@@ -54,14 +54,17 @@ cursor /path/to/your/project
 marketplace and install it.
 
 **From a local checkout** (to test a candidate before it is listed): Cursor
-loads plugins from `~/.cursor/plugins/local/<name>/`. Link a checkout there
-and restart Cursor:
+loads plugins from `~/.cursor/plugins/local/<name>/`. Clone the repository
+straight into that folder and restart Cursor:
 
 ```sh
-git clone https://github.com/tx3-lang/tx3-skills
 mkdir -p ~/.cursor/plugins/local
-ln -s "$PWD/tx3-skills" ~/.cursor/plugins/local/tx3-skills
+git clone https://github.com/tx3-lang/tx3-skills ~/.cursor/plugins/local/tx3-skills
 ```
+
+Use a real directory there, not a symlink: Cursor rejects a local plugin
+whose link points outside `~/.cursor/plugins/local`. To update the candidate,
+run `git -C ~/.cursor/plugins/local/tx3-skills pull` and restart Cursor.
 
 ## 3. Enable the server
 
