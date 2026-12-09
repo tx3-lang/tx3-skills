@@ -71,7 +71,9 @@ run `git -C ~/.cursor/plugins/local/tx3-skills pull` and restart Cursor.
 Open **Cursor Settings → Tools & MCP**. The server appears as
 `plugin-tx3-skills-tx3`, since Cursor prefixes plugin servers with the plugin
 name. Turn it on if it is off. Its tool list should show the `tx3_*` tools.
-A red status means Cursor could not start `tx3-mcp`; see
+Sign in to Cursor first: while signed out, Cursor reports the server as
+`unauthenticated` and does not start it. Once you are signed in, a red status
+means Cursor could not start `tx3-mcp`; see
 [PATH for the Cursor app](#path-for-the-cursor-app).
 
 The Skills appear under **Cursor Settings → Rules, Skills, Subagents** as
