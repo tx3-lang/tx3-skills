@@ -44,11 +44,13 @@ In a fresh Claude Code session:
 3. Run `/tx3:check` in a project directory → the slash command resolves the project's `main.tx3` and runs `tx3_check`.
 4. Run `claude --debug` and call `mcp__tx3__tx3_examples_list` directly → confirm 10 bundled examples are listed.
 
-## Other hosts
+## Cursor
 
-- **Cursor**: the same two Skills and the `tx3-mcp` server, packaged by
-  [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json). See
-  [docs/cursor.md](docs/cursor.md) for installation and checks.
+The same Skills and `tx3-mcp` server ship for Cursor as a plugin, described by [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json). See [docs/cursor.md](docs/cursor.md) for installation and checks.
+
+## OpenCode
+
+The same Skills and `tx3-mcp` server ship for OpenCode as the npm package `opencode-tx3`. See [docs/opencode.md](docs/opencode.md).
 
 ## Compatibility
 
