@@ -6,7 +6,7 @@ A [Claude Code](https://claude.com/claude-code) plugin that makes the [Tx3](http
 
 - **`tx3-language`** skill — auto-loads when you open or edit `.tx3` files. Teaches the language surface (top-level definitions, tx blocks, types, Cardano-specific blocks, expressions, gotchas).
 - **`tx3-project`** skill — auto-loads when you're in a directory with `trix.toml`. Covers project layout, profiles, env files, codegen, the test toml format, and the trix command surface as a workflow guide.
-- **`tx3-mcp`** MCP server — exposes structured tools (`tx3_parse`, `tx3_check`, `tx3_lower`, `tx3_apply_args`, `tx3_inspect_project`, `tx3_invoke`, `tx3_examples_list`, `tx3_example_get`) backed by the same `tx3-lang` and `tx3-cardano` crates that power `trix`.
+- **`tx3-mcp`** MCP server — exposes structured tools (`tx3_parse`, `tx3_check`, `tx3_lower`, `tx3_apply_args`, `tx3_inspect_project`, `tx3_invoke`, `tx3_examples_list`, `tx3_example_get`). It embeds its own `tx3-lang` compiler (0.22 in tx3-mcp 0.5), while `trix check` runs through `tx3c` (0.25), so the two may disagree on newer syntax.
 - **Slash commands** — `/tx3:new`, `/tx3:check`, `/tx3:inspect <tx>`, `/tx3:explain [tx]`, `/tx3:invoke <tx> [args-json]`.
 - **Save hook** — non-blocking PostToolUse hook on `Edit`/`Write`/`MultiEdit` for `*.tx3` files. Runs `trix check` (falling back to `tx3-mcp` directly) and surfaces diagnostics in the next turn.
 

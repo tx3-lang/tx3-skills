@@ -50,10 +50,17 @@ elif command -v tx3-mcp >/dev/null 2>&1; then
     inited='{"jsonrpc":"2.0","method":"notifications/initialized"}'
     call="$(printf '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"tx3_check","arguments":{"path":"%s"}}}' "$file_path")"
     raw="$(printf '%s\n%s\n%s\n' "$init" "$inited" "$call" | tx3-mcp 2>/dev/null || true)"
+    # Keep only the tx3_check result; a clean `{"ok":true,"diagnostics":[]}` means silence.
     if command -v jq >/dev/null 2>&1; then
-        diagnostics="$(printf '%s' "$raw" | jq -rs '.[] | select(.id==2) | .result.content[0].text' 2>/dev/null || true)"
+        diagnostics="$(printf '%s' "$raw" | jq -rs '.[] | select(.id==2) | .result.content[0].text // empty' 2>/dev/null || true)"
+        if printf '%s' "$diagnostics" | jq -e '.ok == true and ((.diagnostics // []) | length == 0)' >/dev/null 2>&1; then
+            diagnostics=""
+        fi
     else
-        diagnostics="$raw"
+        diagnostics="$(printf '%s\n' "$raw" | grep '"id":2[,}]' || true)"
+        if printf '%s' "$diagnostics" | grep -q '\\"ok\\":true,\\"diagnostics\\":\[\]'; then
+            diagnostics=""
+        fi
     fi
 fi
 
