@@ -10,7 +10,9 @@ license: Apache-2.0
 
 ## Preflight
 
-If `trix` is not on `PATH`, instruct the user to install [`tx3up`](https://github.com/tx3-lang/tx3up) and run `tx3up`. The local `tx3` MCP server's tools only depend on `tx3-mcp`, but the slash commands and full workflow assume `trix` is available. This skill names those tools as the server advertises them (`tx3_check`, `tx3_inspect_project`, …); each host adds its own namespace (Claude Code plugin: `mcp__plugin_tx3-skills_tx3__tx3_inspect_project`, OpenCode: `tx3_tx3_inspect_project`). Call each tool by its advertised name, whatever the prefix. The `/tx3:*` slash commands exist only in the Claude Code plugin; elsewhere use the `trix` command or `tx3_*` tool given beside each.
+If `trix` is not on `PATH`, instruct the user to install [`tx3up`](https://github.com/tx3-lang/tx3up) and run `tx3up`. The local `tx3` MCP server's tools only depend on `tx3-mcp`, but the slash commands and full workflow assume `trix` is available. If those tools are missing too, `tx3-mcp` isn't on `PATH`: have the user run `tx3up`, put `~/.tx3/default/bin` on `PATH` and start a new session. This skill names those tools as the server advertises them (`tx3_check`, `tx3_inspect_project`, …); each host adds its own namespace (Claude Code plugin: `mcp__plugin_tx3-skills_tx3__tx3_inspect_project`, OpenCode: `tx3_tx3_inspect_project`, Codex: under the `tx3` server, Cursor: under the `plugin-tx3-skills-tx3` server). Call each tool by its advertised name, whatever the prefix. The `/tx3:*` slash commands exist only in the Claude Code plugin; elsewhere use the `trix` command or `tx3_*` tool given beside each.
+
+To see what a project's transactions need — parameters, parties, inputs and outputs — call `tx3_inspect_project` with the absolute directory containing `trix.toml` (see [Inspect a project's interface](#inspect-a-projects-interface)).
 
 ## Project layout
 

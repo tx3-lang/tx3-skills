@@ -2,6 +2,8 @@
 
 A [Claude Code](https://claude.com/claude-code) plugin that makes the [Tx3](https://github.com/tx3-lang/tx3) language and the [`trix`](https://github.com/tx3-lang/trix) toolchain first-class in any Claude Code session.
 
+Using Codex? See [docs/codex.md](docs/codex.md) for the Codex plugin, which ships the same two skills and MCP server.
+
 ## What's inside
 
 - **`tx3-language`** skill — auto-loads when you open or edit `.tx3` files. Teaches the language surface (top-level definitions, tx blocks, types, Cardano-specific blocks, expressions, gotchas).
@@ -53,6 +55,10 @@ In a fresh Claude Code session, inside a Tx3 project such as [`transfer`](https:
 2. Open `main.tx3` and ask "what does this transaction do?" → the `tx3-language` skill activates.
 3. Type `/tx3:` → the `/tx3:*` commands from this plugin are listed. Run `/tx3:check` → it resolves `[protocol].main` and reports "check passed".
 4. Introduce a syntax error in `main.tx3` through an edit → the save hook adds the `trix check` diagnostics to the next turn.
+
+## Cursor
+
+The same Skills and `tx3-mcp` server ship for Cursor as a plugin, described by [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json). See [docs/cursor.md](docs/cursor.md) for installation and checks.
 
 ## OpenCode
 
