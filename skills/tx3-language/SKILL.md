@@ -167,7 +167,7 @@ More gotchas: `reference/gotchas.md`.
 
 ## Where to look
 
-- Worked examples: call `tx3_examples_list` to see all 10 bundled examples, then `tx3_example_get` with a name (e.g. `lang_tour` for a complete syntax tour).
+- Worked examples: call the `tx3_examples_list` tool to see the bundled examples, then `tx3_example_get` with a name (e.g. `lang_tour` for a complete syntax tour).
 - Deeper reference per topic:
   - `reference/top-level.md` — env, party, policy, asset, type
   - `reference/tx-blocks.md` — every sub-block with full syntax
