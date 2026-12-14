@@ -268,29 +268,79 @@
       "listing_url": "https://cursor.com/marketplace/tx3-skills",
       "listing_status": "submitted 2026-12-12, in Cursor's review",
       "public_since": null,
-      "install_recipe": "git clone --branch cursor-v0.2.0 https://github.com/tx3-lang/tx3-skills ~/.cursor/plugins/local/tx3-skills (docs/cursor.md, 'From a local checkout')",
+      "install_recipe": "git clone --branch cursor-v0.2.0 https://github.com/tx3-lang/tx3-skills \"$CURSOR_CONFIG_DIR/plugins/local/tx3-skills\", loaded with cursor-agent --plugin-dir (docs/cursor.md, 'From a local checkout')",
       "source_tag": "cursor-v0.2.0",
       "source_commit": "58eaeb029587a451a0d5e486bf37514f37f76474",
-      "artifact_identity": "local clone at cursor-v0.2.0, HEAD 58eaeb029587a451a0d5e486bf37514f37f76474, .cursor-plugin/plugin.json version 0.2.0",
+      "artifact_identity": "clone at cursor-v0.2.0, HEAD 58eaeb029587a451a0d5e486bf37514f37f76474, .cursor-plugin/plugin.json version 0.2.0",
       "prerequisites": "tx3-mcp on the PATH Cursor starts with; a signed-in Cursor account",
       "test_date": "2026-12-14",
       "run_record": "runs/cursor.md",
       "deviation": "Installed from the public source tag, not from the Cursor Marketplace: the listing was submitted on 2026-12-12 and is in Cursor's review (cursor.com/marketplace/tx3-skills answers 'Plugin Not Found' on 2026-12-14). Decided by the maintainers on 2026-12-14 for the M1.2 report: Cursor is shown as pending.",
       "checks": {
         "install": {
-          "status": "not-run",
-          "reason": "plugin placed from source, but activation is not observable signed out: cursor-agent reports 'Not logged in' and lists no MCP servers; needs a Cursor sign-in (or a CURSOR_API_KEY) in the clean profile",
-          "evidence": "runs/cursor/activation.txt"
+          "status": "pass",
+          "evidence": "runs/cursor/session.jsonl",
+          "note": "installed from source (deviation); in the session the server plugin-tx3-skills-tx3 is ready and lists the tx3_* tools"
         },
         "skill": {
-          "status": "not-run",
-          "reason": "needs a Cursor sign-in in the clean profile",
-          "evidence": "runs/cursor/session-attempt.txt"
+          "status": "pass",
+          "evidence": "runs/cursor/session.jsonl",
+          "skill": "tx3-project",
+          "parties": [
+            "Sender",
+            "Receiver"
+          ],
+          "units": "lovelace"
         },
         "mcp": {
-          "status": "not-run",
-          "reason": "needs a Cursor sign-in in the clean profile",
-          "evidence": "runs/cursor/session-attempt.txt"
+          "status": "pass",
+          "evidence": "runs/cursor/session.jsonl",
+          "tool": "plugin-tx3-skills-tx3-tx3_inspect_project",
+          "result": {
+            "ok": true,
+            "trix_toml": {
+              "ledger": {
+                "family": "cardano"
+              },
+              "protocol": {
+                "description": "Send ADA from one Cardano address to another",
+                "main": "main.tx3",
+                "name": "transfer",
+                "readme": "README.md",
+                "repository": "https://github.com/open-tx3/acme-protocols",
+                "scope": "open-tx3",
+                "version": "0.1.0"
+              }
+            },
+            "txs": [
+              {
+                "name": "transfer",
+                "params": [
+                  {
+                    "name": "quantity",
+                    "type": "Int"
+                  }
+                ],
+                "input_count": 1,
+                "output_count": 2,
+                "mint_count": 0,
+                "burn_count": 0,
+                "references_count": 0,
+                "has_validity": false,
+                "has_signers": false,
+                "has_metadata": false,
+                "cardano_blocks": []
+              }
+            ],
+            "parties": [
+              "Sender",
+              "Receiver"
+            ],
+            "assets": [],
+            "policies": [],
+            "functions": [],
+            "diagnostics": []
+          }
         }
       }
     }

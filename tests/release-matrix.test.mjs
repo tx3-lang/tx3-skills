@@ -44,8 +44,11 @@ test("a missing run, host or check is rejected", () => {
 
 test("a check that did not pass needs a reason", () => {
   const m = load()
-  delete row(m, "cursor").checks.skill.reason
-  has(validateMatrix(m, DIR), /cursor: skill is not-run without a reason/)
+  row(m, "cursor").checks.skill = { status: "not-run", evidence: "runs/cursor/session.jsonl" }
+  row(m, "codex").checks.mcp = { status: "fail", evidence: "runs/codex/session.jsonl" }
+  const errors = validateMatrix(m, DIR)
+  has(errors, /cursor: skill is not-run without a reason/)
+  has(errors, /codex: mcp is fail without a reason/)
 })
 
 test("a wrong recipient or wrong units in the Skill answer are rejected", () => {

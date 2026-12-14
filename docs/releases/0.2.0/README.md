@@ -22,10 +22,10 @@ process `PATH`. Source license: [Apache-2.0](https://github.com/tx3-lang/tx3-ski
 | Claude Code 2.1.346 | pass | pass | pass | [claude-code.md](runs/claude-code.md) |
 | Codex CLI 0.160.1 | pass | pass | pass | [codex.md](runs/codex.md) |
 | OpenCode 1.19.6 | pass | pass | pass | [opencode.md](runs/opencode.md) |
-| Cursor CLI 2026.12.10 (**from source**) | not run: needs a sign-in | not run: needs a sign-in | not run: needs a sign-in | [cursor.md](runs/cursor.md) |
+| Cursor CLI 2026.12.10 (**installed from source; listing in Cursor's review**) | pass | pass | pass | [cursor.md](runs/cursor.md) |
 
-9 of 12 checks pass; none fails. The Cursor checks not run are waiting on a Cursor sign-in in a
-clean profile, named in its run record.
+12 of 12 checks pass. The Cursor row is installed from its public source tag, not from the
+Marketplace, while the listing is in Cursor's review (see Deviations).
 
 ## Listings and artifacts
 
@@ -34,7 +34,7 @@ clean profile, named in its run record.
 | Claude Code | [Tx3 catalog at v0.2.0](https://github.com/tx3-lang/tx3-skills/blob/v0.2.0/.claude-plugin/marketplace.json) | 2026-12-10T17:35:04Z | `claude plugin marketplace add https://github.com/tx3-lang/tx3-skills.git#v0.2.0`, then `claude plugin install tx3-skills@tx3` | `v0.2.0` / `7be2ba9` | installed `gitCommitSha` `7be2ba9f25a6dfe157adcdf19e7d59aa63a01082` |
 | Codex | [Tx3 catalog at v0.2.0](https://github.com/tx3-lang/tx3-skills/blob/v0.2.0/.agents/plugins/marketplace.json) | 2026-12-10T17:35:04Z | `codex plugin marketplace add tx3-lang/tx3-skills --ref v0.2.0`, then `codex plugin add tx3-skills@tx3` | `v0.2.0` / `7be2ba9` | installed plugin root identical to the `v0.2.0` tree |
 | OpenCode | [npm `opencode-tx3@0.2.0`](https://www.npmjs.com/package/opencode-tx3/v/0.2.0) | 2026-12-10T22:17:36Z | `"plugin": ["opencode-tx3@0.2.0"]` in the OpenCode config | `v0.2.0` / `7be2ba9` | `sha512-NlNyCgnu6lre31pZ17lVfEunxNjt3QInjCj6k7XD+2/UDKbXwMwXvNILEyw9vAbHMdUZ76fklD/zl/TDOzLq9g==` |
-| Cursor | [cursor.com/marketplace/tx3-skills](https://cursor.com/marketplace/tx3-skills): **submitted 2026-12-12, in Cursor's review** | not yet public | tested from source: `git clone --branch cursor-v0.2.0 https://github.com/tx3-lang/tx3-skills ~/.cursor/plugins/local/tx3-skills` ([docs/cursor.md](../../cursor.md)) | `cursor-v0.2.0` / `58eaeb0` | local clone at `58eaeb029587a451a0d5e486bf37514f37f76474` |
+| Cursor | [cursor.com/marketplace/tx3-skills](https://cursor.com/marketplace/tx3-skills): **submitted 2026-12-12, in Cursor's review** | not yet public | tested from source: `git clone --branch cursor-v0.2.0 https://github.com/tx3-lang/tx3-skills` into the clean config's `plugins/local/`, loaded with `cursor-agent --plugin-dir` ([docs/cursor.md](../../cursor.md)) | `cursor-v0.2.0` / `58eaeb0` | local clone at `58eaeb029587a451a0d5e486bf37514f37f76474` |
 
 Prerequisites on every host: `tx3-mcp` (and `trix` for project workflows) on the `PATH` the
 host starts with, from [tx3up](https://github.com/tx3-lang/tx3up); a signed-in account or
@@ -49,9 +49,9 @@ model provider for the host's agent.
   involved, refuse 1.17.14. 1.19.6 is inside the package's `engines.opencode` range.
 - **The toolchain is tx3up's current stable**: trix 0.28.1 and tx3c 0.25.1, not 0.28.0 and
   0.25.0. Only the versions recorded here were tested.
-- **No credentials were moved into the clean profiles.** Codex and Claude Code were signed in
-  inside their clean `CODEX_HOME` and `CLAUDE_CONFIG_DIR` by the account holder. Cursor needs
-  the same; its checks wait for it.
+- **No credentials were moved into the clean profiles.** Codex, Claude Code and Cursor were
+  signed in inside their clean `CODEX_HOME`, `CLAUDE_CONFIG_DIR` and `CURSOR_CONFIG_DIR` by the
+  account holder.
 - **Codex's MCP call was approved by Codex's own reviewer.** `codex exec` refuses MCP calls
   under its default `never` policy; the run used `approval_policy="on-request"` with
   `approvals_reviewer="auto_review"`. See the Codex run record.
