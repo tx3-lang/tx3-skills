@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Listing | Tx3 catalog at the release tag: <https://github.com/tx3-lang/tx3-skills/blob/v0.2.0/.agents/plugins/marketplace.json> (public since 2026-12-10T17:35:04Z, the `v0.2.0` commit) |
+| Listing | Tx3 catalog at the release tag: <https://github.com/tx3-lang/tx3-skills/blob/v0.2.0/.agents/plugins/marketplace.json> (public since 2026-12-10T22:16:08Z, when the `v0.2.0` tag was first read back; the tagged commit is from 17:35:04Z) |
 | Artifact | `tx3-skills@tx3` 0.2.0 from `https://github.com/tx3-lang/tx3-skills.git`, ref `v0.2.0` (commit `7be2ba9f25a6dfe157adcdf19e7d59aa63a01082`); the installed plugin root is identical to the `v0.2.0` tree |
 | Host | codex-cli 0.160.1, signed in with a ChatGPT account |
 | Toolchain | tx3up 0.7.0 stable in a fresh root: tx3-mcp 0.5.0, trix 0.28.1, tx3c 0.25.1 |
