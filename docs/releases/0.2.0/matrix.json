@@ -27,9 +27,20 @@
       "run_record": "runs/claude-code.md",
       "deviation": null,
       "checks": {
-        "install": { "status": "pass", "evidence": "runs/claude-code/activation.txt" },
-        "skill": { "status": "not-run", "reason": "needs a Claude Code sign-in in the clean profile; the signed-out host answers 'Not logged in'", "evidence": "runs/claude-code/session-attempt.txt" },
-        "mcp": { "status": "not-run", "reason": "needs a Claude Code sign-in in the clean profile (an in-host tool call needs a model session)", "evidence": "runs/claude-code/session-attempt.txt" }
+        "install": {
+          "status": "pass",
+          "evidence": "runs/claude-code/activation.txt"
+        },
+        "skill": {
+          "status": "not-run",
+          "reason": "needs a Claude Code sign-in in the clean profile; the signed-out host answers 'Not logged in'",
+          "evidence": "runs/claude-code/session-attempt.txt"
+        },
+        "mcp": {
+          "status": "not-run",
+          "reason": "needs a Claude Code sign-in in the clean profile (an in-host tool call needs a model session)",
+          "evidence": "runs/claude-code/session-attempt.txt"
+        }
       }
     },
     {
@@ -44,14 +55,75 @@
       "source_tag": "v0.2.0",
       "source_commit": "7be2ba9f25a6dfe157adcdf19e7d59aa63a01082",
       "artifact_identity": "installed plugin root identical to the v0.2.0 tree",
-      "prerequisites": "tx3-mcp on the PATH Codex starts with; a signed-in ChatGPT account or an OpenAI API key",
+      "prerequisites": "tx3-mcp on the PATH Codex starts with; a signed-in ChatGPT account; MCP tool calls approved (the run used approval_policy=on-request with approvals_reviewer=auto_review)",
       "test_date": "2026-12-14",
       "run_record": "runs/codex.md",
       "deviation": null,
       "checks": {
-        "install": { "status": "pass", "evidence": "runs/codex/activation.txt", "note": "plugin installed and enabled, server tx3 configured and enabled; the server's start is only observable inside a signed-in session" },
-        "skill": { "status": "not-run", "reason": "needs a Codex sign-in (ChatGPT account or OpenAI API key) in the clean CODEX_HOME; the signed-out host gets 401", "evidence": "runs/codex/session-attempt.txt" },
-        "mcp": { "status": "not-run", "reason": "needs a Codex sign-in in the clean CODEX_HOME (an in-host tool call needs a model session)", "evidence": "runs/codex/session-attempt.txt" }
+        "install": {
+          "status": "pass",
+          "evidence": "runs/codex/activation.txt"
+        },
+        "skill": {
+          "status": "pass",
+          "evidence": "runs/codex/session.jsonl",
+          "skill": "tx3-project",
+          "parties": [
+            "Sender",
+            "Receiver"
+          ],
+          "units": "lovelace"
+        },
+        "mcp": {
+          "status": "pass",
+          "evidence": "runs/codex/session.jsonl",
+          "tool": "tx3_inspect_project",
+          "result": {
+            "ok": true,
+            "trix_toml": {
+              "ledger": {
+                "family": "cardano"
+              },
+              "protocol": {
+                "description": "Send ADA from one Cardano address to another",
+                "main": "main.tx3",
+                "name": "transfer",
+                "readme": "README.md",
+                "repository": "https://github.com/open-tx3/acme-protocols",
+                "scope": "open-tx3",
+                "version": "0.1.0"
+              }
+            },
+            "txs": [
+              {
+                "name": "transfer",
+                "params": [
+                  {
+                    "name": "quantity",
+                    "type": "Int"
+                  }
+                ],
+                "input_count": 1,
+                "output_count": 2,
+                "mint_count": 0,
+                "burn_count": 0,
+                "references_count": 0,
+                "has_validity": false,
+                "has_signers": false,
+                "has_metadata": false,
+                "cardano_blocks": []
+              }
+            ],
+            "parties": [
+              "Sender",
+              "Receiver"
+            ],
+            "assets": [],
+            "policies": [],
+            "functions": [],
+            "diagnostics": []
+          }
+        }
       }
     },
     {
@@ -71,19 +143,69 @@
       "run_record": "runs/opencode.md",
       "deviation": null,
       "checks": {
-        "install": { "status": "pass", "evidence": "runs/opencode/activation.txt" },
+        "install": {
+          "status": "pass",
+          "evidence": "runs/opencode/activation.txt"
+        },
         "skill": {
           "status": "pass",
           "evidence": "runs/opencode/session-2-skill.jsonl",
           "skill": "tx3-project",
-          "parties": ["Sender", "Receiver"],
+          "parties": [
+            "Sender",
+            "Receiver"
+          ],
           "units": "lovelace"
         },
         "mcp": {
           "status": "pass",
           "evidence": "runs/opencode/session-1-question.jsonl",
           "tool": "tx3_tx3_inspect_project",
-          "result": {"ok":true,"trix_toml":{"ledger":{"family":"cardano"},"protocol":{"description":"Send ADA from one Cardano address to another","main":"main.tx3","name":"transfer","readme":"README.md","repository":"https://github.com/open-tx3/acme-protocols","scope":"open-tx3","version":"0.1.0"}},"txs":[{"name":"transfer","params":[{"name":"quantity","type":"Int"}],"input_count":1,"output_count":2,"mint_count":0,"burn_count":0,"references_count":0,"has_validity":false,"has_signers":false,"has_metadata":false,"cardano_blocks":[]}],"parties":["Sender","Receiver"],"assets":[],"policies":[],"functions":[],"diagnostics":[]}
+          "result": {
+            "ok": true,
+            "trix_toml": {
+              "ledger": {
+                "family": "cardano"
+              },
+              "protocol": {
+                "description": "Send ADA from one Cardano address to another",
+                "main": "main.tx3",
+                "name": "transfer",
+                "readme": "README.md",
+                "repository": "https://github.com/open-tx3/acme-protocols",
+                "scope": "open-tx3",
+                "version": "0.1.0"
+              }
+            },
+            "txs": [
+              {
+                "name": "transfer",
+                "params": [
+                  {
+                    "name": "quantity",
+                    "type": "Int"
+                  }
+                ],
+                "input_count": 1,
+                "output_count": 2,
+                "mint_count": 0,
+                "burn_count": 0,
+                "references_count": 0,
+                "has_validity": false,
+                "has_signers": false,
+                "has_metadata": false,
+                "cardano_blocks": []
+              }
+            ],
+            "parties": [
+              "Sender",
+              "Receiver"
+            ],
+            "assets": [],
+            "policies": [],
+            "functions": [],
+            "diagnostics": []
+          }
         }
       }
     },
@@ -104,9 +226,21 @@
       "run_record": "runs/cursor.md",
       "deviation": "Installed from the public source tag, not from the Cursor Marketplace: the listing was submitted on 2026-12-12 and is in Cursor's review (cursor.com/marketplace/tx3-skills answers 'Plugin Not Found' on 2026-12-14). Decided by the maintainers on 2026-12-14 for the M1.2 report: Cursor is shown as pending.",
       "checks": {
-        "install": { "status": "not-run", "reason": "plugin placed from source, but activation is not observable signed out: cursor-agent reports 'Not logged in' and lists no MCP servers; needs a Cursor sign-in (or a CURSOR_API_KEY) in the clean profile", "evidence": "runs/cursor/activation.txt" },
-        "skill": { "status": "not-run", "reason": "needs a Cursor sign-in in the clean profile", "evidence": "runs/cursor/session-attempt.txt" },
-        "mcp": { "status": "not-run", "reason": "needs a Cursor sign-in in the clean profile", "evidence": "runs/cursor/session-attempt.txt" }
+        "install": {
+          "status": "not-run",
+          "reason": "plugin placed from source, but activation is not observable signed out: cursor-agent reports 'Not logged in' and lists no MCP servers; needs a Cursor sign-in (or a CURSOR_API_KEY) in the clean profile",
+          "evidence": "runs/cursor/activation.txt"
+        },
+        "skill": {
+          "status": "not-run",
+          "reason": "needs a Cursor sign-in in the clean profile",
+          "evidence": "runs/cursor/session-attempt.txt"
+        },
+        "mcp": {
+          "status": "not-run",
+          "reason": "needs a Cursor sign-in in the clean profile",
+          "evidence": "runs/cursor/session-attempt.txt"
+        }
       }
     }
   ]

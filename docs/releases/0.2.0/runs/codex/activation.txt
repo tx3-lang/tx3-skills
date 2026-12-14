@@ -1,4 +1,4 @@
-2026-12-14T11:41:42Z
+2026-12-14T11:54:35Z
 PATH=<scratch>/tx3root/default/bin:<home>/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
 <home>/.local/bin/codex
 <scratch>/tx3root/default/bin/tx3-mcp
@@ -8,18 +8,40 @@ codex-cli 0.160.1
 tx3-mcp 0.5.0
 trix 0.28.1
 tx3c 0.25.1
-Not logged in
+Logged in using ChatGPT
+Marketplace `openai-curated-remote`
+Remote catalog
+
+PLUGIN                                                                        STATUS              VERSION                                             SOURCE
+openai-templates@openai-curated-remote                                        installed, enabled  0.1.1                                               plugin_connector_1p_2330815c823c8191941e5dc465bb899f
+pages@openai-curated-remote                                                   installed, enabled  0.1.47                                              plugin_connector_1p_4a72ddeef4c481918f92d8e8df18fb2c
+sites@openai-curated-remote                                                   installed, enabled  1.1.7                                               plugin_connector_1p_689987207de08191979cf68eca2941c6
+plugin-management@openai-curated-remote                                       installed, enabled  0.1.0                                               plugin_connector_1p_b3438d6beb9081918fba3625bc988128
+work-pets@openai-curated-remote                                               installed, enabled  0.1.6                                               plugin_connector_1p_bccf6c8660c08191ae4470d9ae4877fa
+video-tool@openai-curated-remote                                              installed, enabled  0.3.5                                               plugin_connector_1p_d3fcf9f3f67c81918a46a9873c8145e2
+visualize@openai-curated-remote                                               installed, enabled  1.0.131                                             plugin_connector_1p_e27075fa9af48191968b90b68ab08ba3
+No MCP servers configured yet. Try `codex mcp add my-tool -- my-command`.
 Added marketplace `tx3` from https://github.com/tx3-lang/tx3-skills.git#v0.2.0.
-Installed marketplace root: <scratch>/codex/home/.codex/.tmp/marketplaces/tx3
+Installed marketplace root: <codex_home>/.tmp/marketplaces/tx3
 Added plugin `tx3-skills` from marketplace `tx3`.
-Installed plugin root: <scratch>/codex/home/.codex/plugins/cache/tx3/tx3-skills/0.2.0
+Installed plugin root: <codex_home>/plugins/cache/tx3/tx3-skills/0.2.0
 Marketplace `tx3`
-<scratch>/codex/home/.codex/.tmp/marketplaces/tx3/.agents/plugins/marketplace.json
+<codex_home>/.tmp/marketplaces/tx3/.agents/plugins/marketplace.json
 
 PLUGIN          STATUS              VERSION  SOURCE
 tx3-skills@tx3  installed, enabled  0.2.0    https://github.com/tx3-lang/tx3-skills.git, ref `v0.2.0`
-Name  Command  Args  Env  Cwd  Status   Auth       
-tx3   tx3-mcp  -     -    -    enabled  Unsupported
+
+Marketplace `openai-curated-remote`
+Remote catalog
+
+PLUGIN                                                                        STATUS              VERSION                                             SOURCE
+openai-templates@openai-curated-remote                                        installed, enabled  0.1.1                                               plugin_connector_1p_2330815c823c8191941e5dc465bb899f
+pages@openai-curated-remote                                                   installed, enabled  0.1.47                                              plugin_connector_1p_4a72ddeef4c481918f92d8e8df18fb2c
+sites@openai-curated-remote                                                   installed, enabled  1.1.7                                               plugin_connector_1p_689987207de08191979cf68eca2941c6
+plugin-management@openai-curated-remote                                       installed, enabled  0.1.0                                               plugin_connector_1p_b3438d6beb9081918fba3625bc988128
+work-pets@openai-curated-remote                                               installed, enabled  0.1.6                                               plugin_connector_1p_bccf6c8660c08191ae4470d9ae4877fa
+video-tool@openai-curated-remote                                              installed, enabled  0.3.5                                               plugin_connector_1p_d3fcf9f3f67c81918a46a9873c8145e2
+visualize@openai-curated-remote                                               installed, enabled  1.0.131                                             plugin_connector_1p_e27075fa9af48191968b90b68ab08ba3
 tx3
   enabled: true
   transport: stdio
