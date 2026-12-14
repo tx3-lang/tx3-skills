@@ -1,0 +1,25 @@
+2026-12-14T11:39:32Z
+PATH=<scratch>/tx3root/default/bin:<scratch>/opencode/bin-pkg/node_modules/.bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
+<scratch>/opencode/bin-pkg/node_modules/.bin/opencode
+<scratch>/tx3root/default/bin/tx3-mcp
+<scratch>/tx3root/default/bin/trix
+<scratch>/tx3root/default/bin/tx3c
+1.19.6
+tx3-mcp 0.5.0
+trix 0.28.1
+tx3c 0.25.1
+skill customize-opencode <built-in>
+skill tx3-language <scratch>/opencode/home/.cache/opencode/packages/opencode-tx3@0.2.0/node_modules/opencode-tx3/skills/tx3-language/SKILL.md
+skill tx3-project <scratch>/opencode/home/.cache/opencode/packages/opencode-tx3@0.2.0/node_modules/opencode-tx3/skills/tx3-project/SKILL.md
+[0m
+┌  MCP Servers
+│
+●  ✓ tx3 [90mconnected
+│      [90mtx3-mcp
+│
+└  1 server(s)
+
+{"plugin": ["opencode-tx3@0.2.0"], "mcp": {"tx3": {"type": "local", "command": ["tx3-mcp"], "enabled": true}}, "skills": {"paths": ["<scratch>/opencode/home/.cache/opencode/packages/opencode-tx3@0.2.0/node_modules/opencode-tx3/skills"]}}
+$ grep -E "\"(name|version)\"" "$XDG_CACHE_HOME/opencode/packages/opencode-tx3@0.2.0/node_modules/opencode-tx3/package.json"
+  "name": "opencode-tx3",
+  "version": "0.2.0",

@@ -1,0 +1,30 @@
+2026-12-14T11:41:42Z
+PATH=<scratch>/tx3root/default/bin:<home>/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
+<home>/.local/bin/codex
+<scratch>/tx3root/default/bin/tx3-mcp
+<scratch>/tx3root/default/bin/trix
+<scratch>/tx3root/default/bin/tx3c
+codex-cli 0.160.1
+tx3-mcp 0.5.0
+trix 0.28.1
+tx3c 0.25.1
+Not logged in
+Added marketplace `tx3` from https://github.com/tx3-lang/tx3-skills.git#v0.2.0.
+Installed marketplace root: <scratch>/codex/home/.codex/.tmp/marketplaces/tx3
+Added plugin `tx3-skills` from marketplace `tx3`.
+Installed plugin root: <scratch>/codex/home/.codex/plugins/cache/tx3/tx3-skills/0.2.0
+Marketplace `tx3`
+<scratch>/codex/home/.codex/.tmp/marketplaces/tx3/.agents/plugins/marketplace.json
+
+PLUGIN          STATUS              VERSION  SOURCE
+tx3-skills@tx3  installed, enabled  0.2.0    https://github.com/tx3-lang/tx3-skills.git, ref `v0.2.0`
+Name  Command  Args  Env  Cwd  Status   Auth       
+tx3   tx3-mcp  -     -    -    enabled  Unsupported
+tx3
+  enabled: true
+  transport: stdio
+  command: tx3-mcp
+  args: -
+  cwd: -
+  env: -
+  remove: codex mcp remove tx3

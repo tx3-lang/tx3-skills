@@ -1,0 +1,113 @@
+{
+  "release": "0.2.0",
+  "license_permalink": "https://github.com/tx3-lang/tx3-skills/blob/7be2ba9f25a6dfe157adcdf19e7d59aa63a01082/LICENSE",
+  "transfer_project": "https://github.com/open-tx3/acme-protocols/tree/065cb91a24893ea795027349386ce4da07e69229/transfer",
+  "os": "macOS 26.7.3 (25G342), arm64",
+  "toolchain": {
+    "installer": "tx3up 0.7.0, stable channel, fresh TX3_ROOT",
+    "tx3-mcp": "0.5.0",
+    "trix": "0.28.1",
+    "tx3c": "0.25.1"
+  },
+  "rows": [
+    {
+      "host": "claude-code",
+      "host_version": "Claude Code 2.1.346",
+      "plugin_version": "0.2.0",
+      "install_channel": "public-catalog",
+      "listing_url": "https://github.com/tx3-lang/tx3-skills/blob/v0.2.0/.claude-plugin/marketplace.json",
+      "listing_status": "public",
+      "public_since": "2026-12-10T17:35:04Z",
+      "install_recipe": "claude plugin marketplace add https://github.com/tx3-lang/tx3-skills.git#v0.2.0 && claude plugin install tx3-skills@tx3",
+      "source_tag": "v0.2.0",
+      "source_commit": "7be2ba9f25a6dfe157adcdf19e7d59aa63a01082",
+      "artifact_identity": "installed gitCommitSha 7be2ba9f25a6dfe157adcdf19e7d59aa63a01082; installed tree identical to the v0.2.0 tree",
+      "prerequisites": "tx3-mcp on the PATH Claude Code starts with; a signed-in Claude account",
+      "test_date": "2026-12-14",
+      "run_record": "runs/claude-code.md",
+      "deviation": null,
+      "checks": {
+        "install": { "status": "pass", "evidence": "runs/claude-code/activation.txt" },
+        "skill": { "status": "not-run", "reason": "needs a Claude Code sign-in in the clean profile; the signed-out host answers 'Not logged in'", "evidence": "runs/claude-code/session-attempt.txt" },
+        "mcp": { "status": "not-run", "reason": "needs a Claude Code sign-in in the clean profile (an in-host tool call needs a model session)", "evidence": "runs/claude-code/session-attempt.txt" }
+      }
+    },
+    {
+      "host": "codex",
+      "host_version": "codex-cli 0.160.1",
+      "plugin_version": "0.2.0",
+      "install_channel": "public-catalog",
+      "listing_url": "https://github.com/tx3-lang/tx3-skills/blob/v0.2.0/.agents/plugins/marketplace.json",
+      "listing_status": "public",
+      "public_since": "2026-12-10T17:35:04Z",
+      "install_recipe": "codex plugin marketplace add tx3-lang/tx3-skills --ref v0.2.0 && codex plugin add tx3-skills@tx3",
+      "source_tag": "v0.2.0",
+      "source_commit": "7be2ba9f25a6dfe157adcdf19e7d59aa63a01082",
+      "artifact_identity": "installed plugin root identical to the v0.2.0 tree",
+      "prerequisites": "tx3-mcp on the PATH Codex starts with; a signed-in ChatGPT account or an OpenAI API key",
+      "test_date": "2026-12-14",
+      "run_record": "runs/codex.md",
+      "deviation": null,
+      "checks": {
+        "install": { "status": "pass", "evidence": "runs/codex/activation.txt", "note": "plugin installed and enabled, server tx3 configured and enabled; the server's start is only observable inside a signed-in session" },
+        "skill": { "status": "not-run", "reason": "needs a Codex sign-in (ChatGPT account or OpenAI API key) in the clean CODEX_HOME; the signed-out host gets 401", "evidence": "runs/codex/session-attempt.txt" },
+        "mcp": { "status": "not-run", "reason": "needs a Codex sign-in in the clean CODEX_HOME (an in-host tool call needs a model session)", "evidence": "runs/codex/session-attempt.txt" }
+      }
+    },
+    {
+      "host": "opencode",
+      "host_version": "OpenCode 1.19.6",
+      "plugin_version": "0.2.0",
+      "install_channel": "npm",
+      "listing_url": "https://www.npmjs.com/package/opencode-tx3/v/0.2.0",
+      "listing_status": "public",
+      "public_since": "2026-12-10T22:17:36Z",
+      "install_recipe": "{\"plugin\": [\"opencode-tx3@0.2.0\"]} in $XDG_CONFIG_HOME/opencode/opencode.json",
+      "source_tag": "v0.2.0",
+      "source_commit": "7be2ba9f25a6dfe157adcdf19e7d59aa63a01082",
+      "artifact_identity": "npm sha512-NlNyCgnu6lre31pZ17lVfEunxNjt3QInjCj6k7XD+2/UDKbXwMwXvNILEyw9vAbHMdUZ76fklD/zl/TDOzLq9g==; installed opencode/index.mjs, skills/ and package.json identical to the v0.2.0 tree",
+      "prerequisites": "tx3-mcp on the PATH OpenCode starts with; any model provider (the run used OpenCode's free model, no account)",
+      "test_date": "2026-12-14",
+      "run_record": "runs/opencode.md",
+      "deviation": null,
+      "checks": {
+        "install": { "status": "pass", "evidence": "runs/opencode/activation.txt" },
+        "skill": {
+          "status": "pass",
+          "evidence": "runs/opencode/session-2-skill.jsonl",
+          "skill": "tx3-project",
+          "parties": ["Sender", "Receiver"],
+          "units": "lovelace"
+        },
+        "mcp": {
+          "status": "pass",
+          "evidence": "runs/opencode/session-1-question.jsonl",
+          "tool": "tx3_tx3_inspect_project",
+          "result": {"ok":true,"trix_toml":{"ledger":{"family":"cardano"},"protocol":{"description":"Send ADA from one Cardano address to another","main":"main.tx3","name":"transfer","readme":"README.md","repository":"https://github.com/open-tx3/acme-protocols","scope":"open-tx3","version":"0.1.0"}},"txs":[{"name":"transfer","params":[{"name":"quantity","type":"Int"}],"input_count":1,"output_count":2,"mint_count":0,"burn_count":0,"references_count":0,"has_validity":false,"has_signers":false,"has_metadata":false,"cardano_blocks":[]}],"parties":["Sender","Receiver"],"assets":[],"policies":[],"functions":[],"diagnostics":[]}
+        }
+      }
+    },
+    {
+      "host": "cursor",
+      "host_version": "Cursor CLI (cursor-agent) 2026.12.10-bbb5732",
+      "plugin_version": "0.2.0",
+      "install_channel": "source",
+      "listing_url": "https://cursor.com/marketplace/tx3-skills",
+      "listing_status": "submitted 2026-12-12, in Cursor's review",
+      "public_since": null,
+      "install_recipe": "git clone --branch cursor-v0.2.0 https://github.com/tx3-lang/tx3-skills ~/.cursor/plugins/local/tx3-skills (docs/cursor.md, 'From a local checkout')",
+      "source_tag": "cursor-v0.2.0",
+      "source_commit": "58eaeb029587a451a0d5e486bf37514f37f76474",
+      "artifact_identity": "local clone at cursor-v0.2.0, HEAD 58eaeb029587a451a0d5e486bf37514f37f76474, .cursor-plugin/plugin.json version 0.2.0",
+      "prerequisites": "tx3-mcp on the PATH Cursor starts with; a signed-in Cursor account",
+      "test_date": "2026-12-14",
+      "run_record": "runs/cursor.md",
+      "deviation": "Installed from the public source tag, not from the Cursor Marketplace: the listing was submitted on 2026-12-12 and is in Cursor's review (cursor.com/marketplace/tx3-skills answers 'Plugin Not Found' on 2026-12-14). Decided by the maintainers on 2026-12-14 for the M1.2 report: Cursor is shown as pending.",
+      "checks": {
+        "install": { "status": "not-run", "reason": "plugin placed from source, but activation is not observable signed out: cursor-agent reports 'Not logged in' and lists no MCP servers; needs a Cursor sign-in (or a CURSOR_API_KEY) in the clean profile", "evidence": "runs/cursor/activation.txt" },
+        "skill": { "status": "not-run", "reason": "needs a Cursor sign-in in the clean profile", "evidence": "runs/cursor/session-attempt.txt" },
+        "mcp": { "status": "not-run", "reason": "needs a Cursor sign-in in the clean profile", "evidence": "runs/cursor/session-attempt.txt" }
+      }
+    }
+  ]
+}

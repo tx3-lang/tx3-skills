@@ -1,0 +1,31 @@
+2026-12-14T11:42:12Z
+PATH=<scratch>/tx3root/default/bin:<scratch>/cursor/home/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
+<scratch>/cursor/home/.local/bin/cursor-agent
+<scratch>/tx3root/default/bin/tx3-mcp
+<scratch>/tx3root/default/bin/trix
+<scratch>/tx3root/default/bin/tx3c
+2026.12.10-bbb5732
+tx3-mcp 0.5.0
+trix 0.28.1
+tx3c 0.25.1
+Note: switching to '58eaeb029587a451a0d5e486bf37514f37f76474'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+58eaeb029587a451a0d5e486bf37514f37f76474
+  "version": "0.2.0",
+Not logged in
+No MCP servers configured (expected in .cursor/mcp.json or ~/.cursor/mcp.json)
