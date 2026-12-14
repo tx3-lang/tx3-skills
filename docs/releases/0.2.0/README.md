@@ -19,12 +19,12 @@ process `PATH`. Source license: [Apache-2.0](https://github.com/tx3-lang/tx3-ski
 
 | Host | Install + activation | Skill answer | In-host MCP call | Run record |
 |---|---|---|---|---|
-| Claude Code 2.1.346 | pass | not run: needs a sign-in | not run: needs a sign-in | [claude-code.md](runs/claude-code.md) |
+| Claude Code 2.1.346 | pass | pass | pass | [claude-code.md](runs/claude-code.md) |
 | Codex CLI 0.160.1 | pass | pass | pass | [codex.md](runs/codex.md) |
 | OpenCode 1.19.6 | pass | pass | pass | [opencode.md](runs/opencode.md) |
 | Cursor CLI 2026.12.10 (**from source**) | not run: needs a sign-in | not run: needs a sign-in | not run: needs a sign-in | [cursor.md](runs/cursor.md) |
 
-7 of 12 checks pass; none fails. Every check not run is waiting on a host sign-in in its
+9 of 12 checks pass; none fails. The Cursor checks not run are waiting on a Cursor sign-in in a
 clean profile, named in its run record.
 
 ## Listings and artifacts
@@ -49,9 +49,9 @@ model provider for the host's agent.
   involved, refuse 1.17.14. 1.19.6 is inside the package's `engines.opencode` range.
 - **The toolchain is tx3up's current stable**: trix 0.28.1 and tx3c 0.25.1, not 0.28.0 and
   0.25.0. Only the versions recorded here were tested.
-- **No credentials were moved into the clean profiles.** Codex was signed in inside its clean
-  `CODEX_HOME` by the account holder. Claude Code and Cursor need the same; their remaining
-  checks wait for it.
+- **No credentials were moved into the clean profiles.** Codex and Claude Code were signed in
+  inside their clean `CODEX_HOME` and `CLAUDE_CONFIG_DIR` by the account holder. Cursor needs
+  the same; its checks wait for it.
 - **Codex's MCP call was approved by Codex's own reviewer.** `codex exec` refuses MCP calls
   under its default `never` policy; the run used `approval_policy="on-request"` with
   `approvals_reviewer="auto_review"`. See the Codex run record.
