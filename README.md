@@ -64,6 +64,10 @@ The same Skills and `tx3-mcp` server ship for Cursor as a plugin, described by [
 
 The same Skills and `tx3-mcp` server ship for OpenCode as the npm package `opencode-tx3`. See [docs/opencode.md](docs/opencode.md).
 
+## Release matrix
+
+The 0.2.0 install and integration checks for Claude Code, Codex, OpenCode and Cursor, with their run records, are in [docs/releases/0.2.0](docs/releases/0.2.0/README.md).
+
 ## Compatibility
 
 `tx3-skills` 0.2.x targets the tx3up stable channel: **tx3-mcp 0.5.x**, **trix 0.28.x** and **tx3c 0.25.x**. It was checked with Claude Code 2.1.331. When the toolchain ships a new minor release, expect a matching `tx3-skills` release with updated skill content; re-run `tx3up` to refresh the binaries alongside.

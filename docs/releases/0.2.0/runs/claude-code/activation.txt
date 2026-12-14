@@ -1,0 +1,48 @@
+2026-12-14T11:41:24Z
+PATH=<scratch>/tx3root/default/bin:<home>/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
+<home>/.local/bin/claude
+<scratch>/tx3root/default/bin/tx3-mcp
+<scratch>/tx3root/default/bin/trix
+<scratch>/tx3root/default/bin/tx3c
+2.1.346 (Claude Code)
+tx3-mcp 0.5.0
+trix 0.28.1
+tx3c 0.25.1
+  "loggedIn": false,
+  "authMethod": "none",
+Adding marketplace…Refreshing marketplace cache (timeout: 120s)…
+Cloning repository (timeout: 120s): https://github.com/tx3-lang/tx3-skills.git (ref: v0.2.0)
+Clone complete, validating marketplace…
+Cleaning up old marketplace cache…
+✔ Successfully added marketplace: tx3 (declared in user settings)
+Installing plugin "tx3-skills@tx3"...✔ Successfully installed plugin: tx3-skills@tx3 (scope: user)
+Installed plugins:
+
+  ❯ tx3-skills@tx3
+    Version: 0.2.0
+    Scope: user
+    Status: ✔ enabled
+
+Built-in plugins:
+
+  ❯ cc-plugin-agents-md@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-plugin-authoring@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-privacy@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-telemetry@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-verbs@builtin
+    Status: ✔ enabled
+
+Checking MCP server health…
+
+plugin:tx3-skills:tx3: tx3-mcp - - Not checked (folder not trusted; run `claude` here)
+Checking MCP server health…
+
+plugin:tx3-skills:tx3: tx3-mcp - ✔ Connected
