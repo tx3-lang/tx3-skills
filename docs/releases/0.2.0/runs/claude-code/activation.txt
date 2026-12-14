@@ -1,4 +1,4 @@
-2026-12-14T11:41:24Z
+2026-12-14T12:20:21Z
 PATH=<scratch>/tx3root/default/bin:<home>/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
 <home>/.local/bin/claude
 <scratch>/tx3root/default/bin/tx3-mcp
@@ -10,6 +10,24 @@ trix 0.28.1
 tx3c 0.25.1
   "loggedIn": false,
   "authMethod": "none",
+Built-in plugins:
+
+  ❯ cc-plugin-agents-md@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-plugin-authoring@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-privacy@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-telemetry@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-verbs@builtin
+    Status: ✔ enabled
+
+No MCP servers configured. Use `claude mcp add` to add a server.
 Adding marketplace…Refreshing marketplace cache (timeout: 120s)…
 Cloning repository (timeout: 120s): https://github.com/tx3-lang/tx3-skills.git (ref: v0.2.0)
 Clone complete, validating marketplace…
@@ -43,6 +61,17 @@ Built-in plugins:
 Checking MCP server health…
 
 plugin:tx3-skills:tx3: tx3-mcp - - Not checked (folder not trusted; run `claude` here)
+
+# with the real HOME (for the macOS keychain sign-in) and the same CLAUDE_CONFIG_DIR
+2026-12-14T12:20:47Z
+  "loggedIn": true,
+  "authMethod": "claude.ai",
+Installed plugins:
+
+  ❯ tx3-skills@tx3
+    Version: 0.2.0
+    Scope: user
+    Status: ✔ enabled
 Checking MCP server health…
 
-plugin:tx3-skills:tx3: tx3-mcp - ✔ Connected
+plugin:tx3-skills:tx3: tx3-mcp - - Not checked (folder not trusted; run `claude` here)

@@ -29,17 +29,68 @@
       "checks": {
         "install": {
           "status": "pass",
-          "evidence": "runs/claude-code/activation.txt"
+          "evidence": "runs/claude-code/activation.txt",
+          "note": "server connected in the session's init (runs/claude-code/session.jsonl)"
         },
         "skill": {
-          "status": "not-run",
-          "reason": "needs a Claude Code sign-in in the clean profile; the signed-out host answers 'Not logged in'",
-          "evidence": "runs/claude-code/session-attempt.txt"
+          "status": "pass",
+          "evidence": "runs/claude-code/session.jsonl",
+          "skill": "tx3-project",
+          "parties": [
+            "Sender",
+            "Receiver"
+          ],
+          "units": "lovelace"
         },
         "mcp": {
-          "status": "not-run",
-          "reason": "needs a Claude Code sign-in in the clean profile (an in-host tool call needs a model session)",
-          "evidence": "runs/claude-code/session-attempt.txt"
+          "status": "pass",
+          "evidence": "runs/claude-code/session.jsonl",
+          "tool": "mcp__plugin_tx3-skills_tx3__tx3_inspect_project",
+          "result": {
+            "ok": true,
+            "trix_toml": {
+              "ledger": {
+                "family": "cardano"
+              },
+              "protocol": {
+                "description": "Send ADA from one Cardano address to another",
+                "main": "main.tx3",
+                "name": "transfer",
+                "readme": "README.md",
+                "repository": "https://github.com/open-tx3/acme-protocols",
+                "scope": "open-tx3",
+                "version": "0.1.0"
+              }
+            },
+            "txs": [
+              {
+                "name": "transfer",
+                "params": [
+                  {
+                    "name": "quantity",
+                    "type": "Int"
+                  }
+                ],
+                "input_count": 1,
+                "output_count": 2,
+                "mint_count": 0,
+                "burn_count": 0,
+                "references_count": 0,
+                "has_validity": false,
+                "has_signers": false,
+                "has_metadata": false,
+                "cardano_blocks": []
+              }
+            ],
+            "parties": [
+              "Sender",
+              "Receiver"
+            ],
+            "assets": [],
+            "policies": [],
+            "functions": [],
+            "diagnostics": []
+          }
         }
       }
     },
